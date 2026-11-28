@@ -149,7 +149,7 @@ jobs:
               off, the verdict is not_reviewed, with the reason on one line. Never approve what you didn't read.
             - Return the findings, what you couldn't check and the verdict as the structured output.
           claude_args: |
-            --model claude-fable-5-1
+            --model claude-fable-5-2
             --fallback-model claude-opus-5-5
             --effort max
             --max-budget-usd 20

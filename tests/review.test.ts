@@ -10,7 +10,7 @@ import { commitStatus, renderReview, verdictLine } from '../src/render.ts';
 
 const REPORT = fileURLToPath(new URL('../src/report.ts', import.meta.url));
 const COMMIT = { server: 'https://github.com', repository: 'owner/repo', sha: 'abc123' };
-const MODELS = ['claude-fable-5-1'];
+const MODELS = ['claude-fable-5-2'];
 /** The action's execution file for a session whose result used `models`. */
 const execution = (models: string[]) => JSON.stringify([{ type: 'system', subtype: 'init' },
   { type: 'result', modelUsage: Object.fromEntries(models.map(model => [model, { contextWindow: 1 }])) }]);
@@ -98,7 +98,7 @@ describe('rendering the review', () => {
       unverified: ['Before and after captures'] };
     assert.deepEqual(commitStatus(review), { state: 'error', description: 'The diff was cut off.' });
     assert.match(renderReview(review, COMMIT, MODELS),
-      /^## Not reviewed\n\nThe diff was cut off\.\n\nReviewed at abc123 by claude-fable-5-1\.\n[^]*- Before and after/);
+      /^## Not reviewed\n\nThe diff was cut off\.\n\nReviewed at abc123 by claude-fable-5-2\.\n[^]*- Before and after/);
   });
   it('lists the most severe finding first, linked to its line in the head commit', () => {
     const review: Review = { verdict: 'reject', findings: [finding('minor', 3), finding('blocker', 1)],
