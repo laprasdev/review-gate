@@ -14,6 +14,6 @@ permissions:
   id-token: write
 jobs:
   review:
-    uses: laprasdev/review-gate/.github/workflows/review.yml@859f99c5fe24d9cb9296e84f7cda1d426956a338 # main, 2026-11-14
+    uses: laprasdev/review-gate/.github/workflows/review.yml@bd19bcc48f8d8afc1d95a404080af9d0b2cddd96 # main, 2026-11-28
     # The gate's secrets live in this repository's review-gate environment and reach a called workflow only this way.
     secrets: inherit
